@@ -1,0 +1,176 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ConnectX Admin</title>
+<style>
+:root{--bg:#140a2e;--side:#1d0f40;--card:#221350;--line:#3b2a72;--ink:#f1edff;--dim:#a99fd0;--a:#2ee6d6;--b:#ff5fa2;--c:#ffb454}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+input,select,textarea,button{font:inherit;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:#190c38;color:var(--ink);max-width:100%}
+button{cursor:pointer}button:hover{border-color:var(--a)}:focus-visible{outline:2px solid var(--a)}
+.go{background:linear-gradient(90deg,var(--b),var(--c));border:0;color:#1d0f40;font-weight:700}
+[hidden]{display:none!important}
+#login{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:20px;overflow:hidden;position:relative;background:linear-gradient(#1b0b45,#6b3fa0 65%,#e0749a)}
+#scene{position:absolute;inset:0;width:100%;height:100%}
+#f{position:relative;display:grid;gap:12px;width:min(360px,100%);padding:28px;border-radius:20px;background:#1d0f40d9;backdrop-filter:blur(10px);animation:rise .8s both}
+h1,h2{margin:0 0 6px}label input{min-height:0}
+.star{animation:tw 2.4s infinite alternate}.pin{animation:bob 2.6s ease-in-out infinite}.flag{animation:wave 1.6s ease-in-out infinite alternate;transform-origin:500px 190px}
+.path{stroke-dasharray:10 12;animation:walk 2s linear infinite}
+@keyframes tw{to{opacity:.15}}@keyframes bob{50%{transform:translateY(-14px)}}@keyframes wave{to{transform:skewY(12deg)}}@keyframes walk{to{stroke-dashoffset:-44}}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}@keyframes grow{from{height:0}}
+#app{display:grid;grid-template-columns:210px minmax(0,1fr);min-height:100vh}
+nav{background:var(--side);padding:16px;display:flex;flex-direction:column;gap:8px}nav button{text-align:left;border:0;background:none}nav button[aria-current=page]{background:var(--card);color:var(--a)}
+main{padding:20px;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin:12px 0}
+.card{background:var(--card);border-radius:14px;padding:16px;animation:rise .5s both;overflow-wrap:anywhere}
+.ring{--v:0;width:104px;aspect-ratio:1;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;font-size:24px;font-weight:700;background:radial-gradient(var(--card) 60%,#0000 62%),conic-gradient(var(--k) calc(var(--v)*1%),var(--line) 0);transition:--v 1.2s}
+@property --v{syntax:'<number>';inherits:false;initial-value:0}
+.bars{display:flex;align-items:flex-end;gap:6px;height:170px}.bars div{flex:1;text-align:center;font-size:11px;color:var(--dim);display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.bars i{display:block;border-radius:6px 6px 0 0;background:linear-gradient(var(--a),var(--b));animation:grow 1s both}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{padding:10px;text-align:left;border-bottom:1px solid var(--line)}th{cursor:pointer;color:var(--dim)}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;width:min(360px,92vw)}
+@media(max-width:720px){#app{display:block}nav{flex-direction:row;flex-wrap:wrap;gap:4px;padding:8px}nav button{padding:10px;min-height:44px}main{padding:12px}
+input,select,button{min-height:44px;font-size:16px}.tools>input,.tools>select{width:100%}
+#login{align-items:start;padding-top:max(24px,env(safe-area-inset-top))}#f{padding:20px}
+td button{margin-right:4px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<section id="login">
+<svg id="scene" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<g id="stars" fill="#fff"></g>
+<path d="M120 600 420 250l80-60 90 80 300 330Z" fill="#43247a"/><path d="M420 250l80-60 90 80-50-10-30 30-35-40Z" fill="#ffb454"/>
+<path class="flag" d="M500 150h44l-10 14 10 14h-44Z" fill="#ff5fa2"/><path d="M500 190v-40" stroke="#fff" stroke-width="3"/>
+<path d="M0 470q200-70 420 0t580-20v150H0Z" fill="#2c1660"/><path d="M0 540q300-60 560 0t440-20v80H0Z" fill="#160a36"/>
+<path class="path" d="M150 590C500 540 180 470 470 420S420 300 500 200" fill="none" stroke="#ffd27a" stroke-width="4"/>
+<g fill="#fff"><path class="pin" d="M180 440a18 18 0 1 1 36 0q-4 18-18 32-14-14-18-32Z"/><path class="pin" style="animation-delay:.7s" d="M760 380a18 18 0 1 1 36 0q-4 18-18 32-14-14-18-32Z"/><path class="pin" style="animation-delay:1.3s" d="M640 500a18 18 0 1 1 36 0q-4 18-18 32-14-14-18-32Z"/></g>
+</svg>
+<form id="f"><h1>ConnectX Admin</h1><input id="e" type="email" placeholder="Admin email" aria-label="Admin email" required autocomplete="username"><input id="p" type="password" autocapitalize="none" spellcheck="false" placeholder="Password" aria-label="Password" required autocomplete="current-password"><input id="code" inputmode="numeric" maxlength="6" placeholder="6-digit code (if 2FA is on)" aria-label="6-digit code" autocomplete="one-time-code"><label><input id="show" type="checkbox" onchange="p.type = this.checked ? 'text' : 'password'"> Show password</label><button class="go">Sign in</button><div id="err" role="alert"></div></form>
+</section>
+<div id="app" hidden><nav id="nav"></nav><main id="out"></main></div>
+<dialog id="ask"><form method="dialog"><p id="q"></p><input id="why" placeholder="Reason (saved in audit log)" maxlength="300"><div class="tools"><button value="no">Cancel</button><button value="yes" class="go">Confirm</button></div></form></dialog>
+<script>
+let token, data, tab = 'Dashboard', query = '', filter = 'all', sort = 'id', dir = 1, page = 0;
+for (let i = 0; i < 70; i++) stars.innerHTML += `<circle class="star" cx="${i * 137 % 1000}" cy="${i * 89 % 330}" r="${1 + i % 3 / 2}" style="animation-delay:${i % 9 / 4}s"/>`;
+const api = async (path, body) => {
+  const r = await fetch('/admin/' + path, { method: body ? 'POST' : 'GET', body: body && JSON.stringify(body),
+    headers: { 'content-type': 'application/json', authorization: 'Bearer ' + token } });
+  const d = await r.json();
+  if (!r.ok) throw Error(d.error);
+  return d;
+};
+const el = (tag, parent, text = '', cls = '') => { const n = parent.appendChild(document.createElement(tag)); n.textContent = text; n.className = cls; return n; };
+const date = (v) => v ? new Date(v).toLocaleDateString() : '—';
+const fail = (x) => { err.textContent = x.message; if (!app.hidden) alert(x.message); };
+function confirmDo(text, path, body) {
+  q.textContent = text; why.value = ''; ask.returnValue = ''; ask.showModal();
+  ask.onclose = async () => {
+    if (ask.returnValue !== 'yes') return;
+    try { await api(path, { ...body, reason: why.value }); await load(); } catch (x) { fail(x); }
+  };
+}
+const button = (parent, label, run) => { const b = el('button', parent, label); b.onclick = run; return b; };
+async function load() { data = await api('data'); login.hidden = true; app.hidden = false; draw(); }
+function draw() {
+  nav.textContent = out.textContent = '';
+  for (const t of ['Dashboard', 'Accounts', 'Reports', 'Audit log', 'Health']) button(nav, t, () => { tab = t; draw(); }).ariaCurrent = t === tab ? 'page' : 'false';
+  button(nav, 'Refresh', () => load().catch(fail)); button(nav, 'Sign out', () => location.reload());
+  el('h2', out, tab);
+  ({ Dashboard: dashboard, Accounts: accounts, Reports: reports, 'Audit log': auditLog, Health: health })[tab]();
+}
+function dashboard() {
+  const u = data.users, n = u.length, since = (k, days) => u.filter((x) => x[k] && Date.now() - new Date(x[k]) < days * 864e5).length;
+  const grid = el('div', out, '', 'grid');
+  for (const [label, v, k] of [['Total accounts', n, 'a'], ['Seen in last 24 h', since('last_seen', 1), 'c'], ['New in 7 days', since('created_at', 7), 'a'],
+    ['Suspended', u.filter((x) => x.suspended).length, 'b'], ['Pending reports', data.reports.filter((r) => !r.done).length, 'b'], ['Resolved or dismissed', data.reports.filter((r) => r.done).length, 'c']]) {
+    const c = el('div', grid, '', 'card'), ring = el('div', c, v, 'ring');
+    el('div', c, label); ring.style.setProperty('--k', `var(--${k})`);
+    const total = label.includes('report') || label.includes('Resolved') ? data.reports.length : n;
+    setTimeout(() => ring.style.setProperty('--v', total ? v / total * 100 : 0), 50);
+  }
+  const card = el('div', out, '', 'card'); el('h2', card, 'New accounts, last 14 days');
+  const days = [...Array(14)].map((_, i) => new Date(Date.now() - (13 - i) * 864e5));
+  const counts = days.map((d) => u.filter((x) => x.created_at && new Date(x.created_at).toDateString() === d.toDateString()).length);
+  const bars = el('div', card, '', 'bars');
+  days.forEach((d, i) => { const c = el('div', bars); el('span', c, counts[i]); el('i', c).style.height = counts[i] / Math.max(1, ...counts) * 75 + '%'; el('span', c, d.getDate()); });
+}
+const status = (u) => u.suspended ? 'Suspended' : 'Active';
+function accounts() {
+  const tools = el('div', out, '', 'tools'), search = el('input', tools), pick = el('select', tools), box = el('div', out);
+  search.placeholder = 'Search name, email, phone or ID'; search.value = query;
+  for (const [v, t] of [['all', 'All accounts'], ['Active', 'Active'], ['Suspended', 'Suspended'], ['flagged', 'Reported']]) el('option', pick, t).value = v;
+  pick.value = filter;
+  const rows = () => data.users.filter((u) => `${u.id} ${u.username} ${u.login}`.toLowerCase().includes(query.toLowerCase()) &&
+    (filter === 'all' || (filter === 'flagged' ? u.reporters > 0 : status(u) === filter)))
+    .sort((a, b) => dir * String(a[sort] ?? '').localeCompare(String(b[sort] ?? ''), undefined, { numeric: true }));
+  button(tools, 'Export CSV', () => {
+    const cell = (v) => '"' + String(v ?? '').replace(/^[=+\-@]/, "'$&").replace(/"/g, '""') + '"';
+    const csv = [['ID', 'Username', 'Email or phone', 'Registered', 'Last seen', 'Status', 'Reporters'], ...rows().map((u) => [u.id, u.username, u.login, u.created_at, u.last_seen, status(u), u.reporters])].map((r) => r.map(cell).join(',')).join('\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'connectx-accounts.csv'; a.click();
+  });
+  const table = () => {
+    box.textContent = '';
+    const all = rows(), pages = Math.max(1, Math.ceil(all.length / 20)); page = Math.min(page, pages - 1);
+    const t = el('table', el('div', box, '', 'wrap card')), head = el('tr', t, '', 'head');
+    for (const [k, label] of [['id', 'ID'], ['username', 'Username'], ['login', 'Email or phone'], ['created_at', 'Registered'], ['last_seen', 'Last seen'], ['suspended', 'Status'], ['reporters', 'Reporters']]) {
+      const th = el('th', head, label + (sort === k ? (dir > 0 ? ' ▲' : ' ▼') : '')); th.tabIndex = 0;
+      th.onclick = th.onkeydown = (x) => { if (x.key && x.key !== 'Enter') return; dir = sort === k ? -dir : 1; sort = k; table(); };
+    }
+    el('th', head, 'Actions');
+    for (const u of all.slice(page * 20, page * 20 + 20)) {
+      const tr = el('tr', t);
+      [u.id, u.username, u.login || '—', date(u.created_at), date(u.last_seen), status(u), u.reporters].forEach((v, i) => { el('td', tr, v).dataset.label = ['ID', 'Username', 'Email or phone', 'Registered', 'Last seen', 'Status', 'Reporters'][i]; });
+      const td = el('td', tr), act = u.suspended ? 'restore' : 'suspend';
+      button(td, 'History', () => history_(u).catch(fail));
+      button(td, u.suspended ? 'Restore' : 'Suspend', () => confirmDo(`${act} ${u.username}?`, 'users/' + u.id, { action: act }));
+      button(td, 'Delete', () => confirmDo(`Permanently delete ${u.username}? This cannot be undone.`, 'users/' + u.id, { action: 'delete' }));
+    }
+    const nav2 = el('div', box, '', 'tools');
+    button(nav2, 'Previous', () => { page--; table(); }).disabled = !page;
+    el('span', nav2, `Page ${page + 1} of ${pages}, ${all.length} accounts`);
+    button(nav2, 'Next', () => { page++; table(); }).disabled = page >= pages - 1;
+  };
+  search.oninput = () => { query = search.value; page = 0; table(); };
+  pick.onchange = () => { filter = pick.value; page = 0; table(); };
+  table();
+}
+function reports() {
+  if (!data.reports.length) el('p', out, 'No reports yet.');
+  for (const r of data.reports) {
+    const c = el('div', el('div', out, '', 'grid'), '', 'card');
+    el('b', c, `#${r.id} ${r.category}: ${r.by} reported ${r.against}`); el('p', c, r.text); el('small', c, `${date(r.created_at)}, ${r.done ? r.outcome || 'resolved' : 'pending'}`);
+    if (r.done) continue;
+    const tools = el('div', c, '', 'tools');
+    button(tools, 'Resolve', () => confirmDo('Mark as resolved?', 'reports/' + r.id, {}));
+    button(tools, 'Dismiss', () => confirmDo('Dismiss this report?', 'reports/' + r.id, { outcome: 'dismissed' }));
+    button(tools, 'Suspend user', () => confirmDo(`Suspend ${r.against}?`, 'users/' + r.reported, { action: 'suspend' }));
+  }
+}
+async function history_(u) {
+  const d = await api('users/' + u.id);
+  out.textContent = '';
+  button(out, 'Back to accounts', draw); el('h2', out, u.username);
+  el('h2', out, 'Devices');
+  if (!d.sessions.length) el('p', out, 'No devices recorded.');
+  for (const s of d.sessions) {
+    const c = el('div', out, '', 'card'); el('p', c, s.agent || 'Unknown device');
+    el('small', c, `Last active ${new Date(s.last_seen).toLocaleString()}${s.revoked ? ', signed out' : ''}`);
+    if (!s.revoked) button(el('div', c, '', 'tools'), 'Sign out device', () => confirmDo(`Sign out this device of ${u.username}?`, `users/${u.id}/revoke`, { ref: s.ref }));
+  }
+  el('h2', out, 'Account history');
+  if (!d.events.length) el('p', out, 'Nothing recorded yet.');
+  for (const x of d.events) el('p', out, `${new Date(x.created_at).toLocaleString()}: ${x.action}`);
+}
+function health() {
+  const grid = el('div', out, '', 'grid');
+  api('health').then((d) => { for (const [k, v] of Object.entries(d)) { const c = el('div', grid, '', 'card'); el('small', c, k); el('h2', c, v); } }).catch(fail);
+}
+function auditLog() {
+  const t = el('table', el('div', out, '', 'wrap card'));
+  for (const a of data.audit) { const tr = el('tr', t); for (const v of [new Date(a.created_at).toLocaleString(), a.action, a.target ?? '', a.reason ?? '']) el('td', tr, v); }
+}
+f.onsubmit = async (x) => {
+  x.preventDefault(); err.textContent = '';
+  try { token = (await api('login', { email: e.value, password: p.value, code: code.value })).token; await load(); } catch (y) { fail(y); }
+};
+// Arriving from the app's login page
+if (location.hash.length > 1) { token = location.hash.slice(1); history.replaceState(null, '', '/admin'); load().catch(fail); }
+</script>
+</html>
